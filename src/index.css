@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #050816;
+  --bg-card: #0f172a;
+  --neon-blue: #38bdf8;
+  --neon-purple: #7c3aed;
+  --text-primary: #e2e8f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  font-family: "Space Grotesk", sans-serif;
+  cursor: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #38bdf8;
+  border-radius: 999px;
+}
+
+.glass-card {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+}
+@keyframes blobMove {
+  0% {
+    transform: translate(0px, 0px);
+  }
+
+  25% {
+    transform: translate(60px, -40px);
+  }
+
+  50% {
+    transform: translate(-40px, 40px);
+  }
+
+  75% {
+    transform: translate(40px, 20px);
+  }
+
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes blobMove2 {
+  0% {
+    transform: translate(0px, 0px);
+  }
+
+  25% {
+    transform: translate(-60px, 40px);
+  }
+
+  50% {
+    transform: translate(40px, -40px);
+  }
+
+  75% {
+    transform: translate(-20px, 20px);
+  }
+
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+.animate-blob {
+  animation: blobMove 12s infinite ease-in-out;
+}
+
+.animate-blob2 {
+  animation: blobMove2 15s infinite ease-in-out;
+}
