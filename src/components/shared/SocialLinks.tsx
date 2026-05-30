@@ -1,28 +1,70 @@
-import { socials } from "@/constants/socials"
+import {
+  FaGithub,
+  FaLinkedin,
+  FaInstagram,
+} from "react-icons/fa"
+
+const socials = [
+  {
+    icon: FaGithub,
+
+    link: "https://github.com/Code-Orbit-t",
+  },
+
+  {
+    icon: FaLinkedin,
+
+    link: "https://www.linkedin.com/in/pari-singh-4b66b2327/",
+  },
+
+  {
+    icon: FaInstagram,
+
+    link: "https://instagram.com/pari.singh__19",
+  },
+]
 
 const SocialLinks = () => {
   return (
-    <div className="flex gap-4">
+    <div
+      className="
+        flex
+        items-center
+        gap-4
+      "
+    >
 
-      {socials.map((social, index) => {
-        const Icon = social.icon
+      {socials.map((item, index) => {
+
+        const Icon = item.icon
 
         return (
           <a
             key={index}
-            href={social.link}
+
+            href={item.link}
+
             target="_blank"
+
             className="
               w-12
               h-12
-              rounded-full
+
+              rounded-2xl
+
               glass-card
+
               flex
               items-center
               justify-center
+
+              text-cyan-300
+
               hover:scale-110
-              hover:text-cyan-400
+              hover:bg-cyan-400/10
+
               transition-all
+              duration-300
             "
           >
             <Icon size={20} />

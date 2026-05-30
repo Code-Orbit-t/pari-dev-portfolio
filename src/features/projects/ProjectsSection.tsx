@@ -11,15 +11,16 @@ import { fadeUp } from "@/utils/animations"
 const ProjectsSection = () => {
   return (
     <section
-      id="projects"
-      className="
-        min-h-screen
-        px-4
-        sm:px-6
-        py-20
-        md:py-24
-      "
-    >
+  id="projects"
+  className="
+    min-h-screen
+    px-6
+    py-20
+    md:py-24
+    ml-0
+    md:ml-24
+  "
+>
       <motion.div
         variants={fadeUp}
         initial="hidden"
@@ -36,13 +37,14 @@ const ProjectsSection = () => {
         />
 
         <div
-          className="
-            grid
-            md:grid-cols-2
-            lg:grid-cols-3
-            gap-6
-          "
-        >
+  className="
+    grid
+    grid-cols-1
+    md:grid-cols-2
+    xl:grid-cols-3
+    gap-6
+  "
+>
 
           {projects.map((project) => (
             <ProjectCard

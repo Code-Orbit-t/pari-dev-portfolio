@@ -1,370 +1,207 @@
 import { motion } from "framer-motion"
 
-import {
-  Mail,
-  Phone,
-  MapPin,
-} from "lucide-react"
+import SectionHeading from "@/components/shared/SectionHeading"
+
+import SocialLinks from "@/components/shared/SocialLinks"
+
+import { fadeUp } from "@/utils/animations"
 
 const ContactSection = () => {
   return (
     <section
       id="contact"
       className="
-        py-32
-        px-6
+        min-h-screen
+        px-4
+        sm:px-6
+        py-20
+        md:py-24
       "
     >
-      <div className="max-w-7xl mx-auto">
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="
+          max-w-6xl
+          mx-auto
+        "
+      >
 
-        {/* HEADING */}
-        <div className="text-center">
+        <SectionHeading
+          subtitle="Contact"
+          title="Let's Work Together"
+        />
 
-          <p
-            className="
-              text-cyan-400
-              uppercase
-              tracking-[0.3em]
-              text-sm
-            "
-          >
-            Contact
-          </p>
-
-          <h2
-            className="
-              text-5xl
-              font-bold
-              text-white
-              mt-4
-            "
-          >
-            Let’s Build Something Amazing
-          </h2>
-
-          <p
-            className="
-              text-slate-400
-              mt-6
-              max-w-2xl
-              mx-auto
-            "
-          >
-            Have a project idea, internship opportunity or collaboration?
-            Let’s connect and create futuristic digital experiences.
-          </p>
-
-        </div>
-
-        {/* GRID */}
         <div
           className="
             grid
-            lg:grid-cols-2
-            gap-12
-            mt-20
+            grid-cols-1
+            md:grid-cols-2
+            gap-10
           "
         >
 
-          {/* LEFT SIDE */}
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: -50,
-            }}
-
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-
-            transition={{
-              duration: 0.7,
-            }}
-
-            viewport={{
-              once: true,
-            }}
-
-            className="
-              space-y-8
-            "
-          >
-
-            {/* CARD */}
-            <div
-              className="
-                glass-card
-                rounded-3xl
-                p-6
-                border
-                border-cyan-400/10
-              "
-            >
-              <div className="flex items-center gap-4">
-
-                <div
-                  className="
-                    w-14
-                    h-14
-                    rounded-2xl
-                    bg-cyan-400/10
-                    flex
-                    items-center
-                    justify-center
-                    text-cyan-300
-                  "
-                >
-                  <Mail />
-                </div>
-
-                <div>
-                  <p className="text-slate-400">
-                    Email
-                  </p>
-
-                  <h3 className="text-white text-lg">
-                    pari.dev@example.com
-                  </h3>
-                </div>
-
-              </div>
-            </div>
-
-            {/* CARD */}
-            <div
-              className="
-                glass-card
-                rounded-3xl
-                p-6
-                border
-                border-cyan-400/10
-              "
-            >
-              <div className="flex items-center gap-4">
-
-                <div
-                  className="
-                    w-14
-                    h-14
-                    rounded-2xl
-                    bg-cyan-400/10
-                    flex
-                    items-center
-                    justify-center
-                    text-cyan-300
-                  "
-                >
-                  <Phone />
-                </div>
-
-                <div>
-                  <p className="text-slate-400">
-                    Phone
-                  </p>
-
-                  <h3 className="text-white text-lg">
-                    +91 XXXXX XXXXX
-                  </h3>
-                </div>
-
-              </div>
-            </div>
-
-            {/* CARD */}
-            <div
-              className="
-                glass-card
-                rounded-3xl
-                p-6
-                border
-                border-cyan-400/10
-              "
-            >
-              <div className="flex items-center gap-4">
-
-                <div
-                  className="
-                    w-14
-                    h-14
-                    rounded-2xl
-                    bg-cyan-400/10
-                    flex
-                    items-center
-                    justify-center
-                    text-cyan-300
-                  "
-                >
-                  <MapPin />
-                </div>
-
-                <div>
-                  <p className="text-slate-400">
-                    Location
-                  </p>
-
-                  <h3 className="text-white text-lg">
-                    India
-                  </h3>
-                </div>
-
-              </div>
-            </div>
-
-          </motion.div>
-
-          {/* FORM */}
-          <motion.form
-            initial={{
-              opacity: 0,
-              x: 50,
-            }}
-
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-
-            transition={{
-              duration: 0.7,
-            }}
-
-            viewport={{
-              once: true,
-            }}
-
+          {/* LEFT */}
+          <div
             className="
               glass-card
               rounded-3xl
               p-8
-              border
-              border-cyan-400/10
             "
           >
 
-            {/* NAME */}
-            <div className="mb-6">
+            <h3
+              className="
+                text-3xl
+                font-bold
+                mb-4
+              "
+            >
+              Get In Touch
+            </h3>
 
-              <label
-                className="
-                  block
-                  text-slate-300
-                  mb-3
-                "
-              >
-                Full Name
-              </label>
+            <p
+              className="
+                text-slate-300
+                leading-relaxed
+                mb-8
+              "
+            >
+              Open for internships, freelance
+              projects and frontend developer roles.
+            </p>
 
-              <input
-                type="text"
-                placeholder="Enter your name"
-                className="
-                  w-full
-                  bg-slate-900/50
-                  border
-                  border-cyan-400/10
-                  rounded-xl
-                  px-5
-                  py-4
-                  text-white
-                  outline-none
-                  focus:border-cyan-400
-                  transition-all
-                "
-              />
+            <SocialLinks />
 
-            </div>
-
-            {/* EMAIL */}
-            <div className="mb-6">
-
-              <label
-                className="
-                  block
-                  text-slate-300
-                  mb-3
-                "
-              >
-                Email Address
-              </label>
-
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="
-                  w-full
-                  bg-slate-900/50
-                  border
-                  border-cyan-400/10
-                  rounded-xl
-                  px-5
-                  py-4
-                  text-white
-                  outline-none
-                  focus:border-cyan-400
-                  transition-all
-                "
-              />
-
-            </div>
-
-            {/* MESSAGE */}
-            <div className="mb-8">
-
-              <label
-                className="
-                  block
-                  text-slate-300
-                  mb-3
-                "
-              >
-                Message
-              </label>
-
-              <textarea
-                rows={6}
-                placeholder="Tell me about your project..."
-                className="
-                  w-full
-                  bg-slate-900/50
-                  border
-                  border-cyan-400/10
-                  rounded-xl
-                  px-5
-                  py-4
-                  text-white
-                  outline-none
-                  focus:border-cyan-400
-                  transition-all
-                  resize-none
-                "
-              />
-
-            </div>
-
-            {/* BUTTON */}
             <button
               className="
-                w-full
-                py-4
+                mt-8
+                px-6
+                py-3
+
                 rounded-xl
+
                 bg-cyan-400
                 text-black
                 font-semibold
-                hover:scale-[1.02]
-                hover:shadow-[0_0_30px_rgba(34,211,238,0.4)]
+
+                hover:scale-105
+
                 transition-all
-                duration-300
+              "
+            >
+              Download Resume
+            </button>
+
+          </div>
+
+          {/* RIGHT */}
+          <form
+            className="
+              glass-card
+              rounded-3xl
+              p-8
+
+              flex
+              flex-col
+              gap-5
+            "
+          >
+
+            <input
+              type="text"
+              placeholder="Your Name"
+              className="
+                bg-slate-900/50
+
+                border
+                border-cyan-400/10
+
+                rounded-xl
+
+                px-5
+                py-4
+
+                outline-none
+
+                focus:border-cyan-400
+
+                transition-all
+              "
+            />
+
+            <input
+              type="email"
+              placeholder="Your Email"
+              className="
+                bg-slate-900/50
+
+                border
+                border-cyan-400/10
+
+                rounded-xl
+
+                px-5
+                py-4
+
+                outline-none
+
+                focus:border-cyan-400
+
+                transition-all
+              "
+            />
+
+            <textarea
+              rows={5}
+              placeholder="Your Message"
+              className="
+                bg-slate-900/50
+
+                border
+                border-cyan-400/10
+
+                rounded-xl
+
+                px-5
+                py-4
+
+                outline-none
+
+                resize-none
+
+                focus:border-cyan-400
+
+                transition-all
+              "
+            />
+
+            <button
+              className="
+                px-6
+                py-4
+
+                rounded-xl
+
+                bg-cyan-400
+                text-black
+                font-semibold
+
+                hover:scale-[1.02]
+
+                transition-all
               "
             >
               Send Message
             </button>
 
-          </motion.form>
+          </form>
 
         </div>
 
-      </div>
+      </motion.div>
     </section>
   )
 }

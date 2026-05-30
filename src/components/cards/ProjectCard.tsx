@@ -1,211 +1,169 @@
-import { motion } from "framer-motion"
-
-import {
-  ExternalLink,
-  Github,
-} from "lucide-react"
-
 type ProjectCardProps = {
   title: string
 
   description: string
-
-  image: string
 
   tech: string[]
 
   github: string
 
   live: string
-
-  index: number
+  image: string
 }
 
 const ProjectCard = ({
   title,
   description,
-  image,
   tech,
   github,
   live,
-  index,
+  image,
 }: ProjectCardProps) => {
   return (
-    <motion.div
-      initial={{
-        opacity: 0,
-        y: 50,
-      }}
-
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-
-      transition={{
-        duration: 0.6,
-        delay: index * 0.2,
-      }}
-
-      viewport={{
-        once: true,
-      }}
-
+    <div
       className="
-        group
-        relative
-        overflow-hidden
+        glass-card
         rounded-3xl
-        border
-        border-cyan-400/10
-        bg-slate-900/40
-        backdrop-blur-xl
-        hover:border-cyan-400/30
+        p-6
+
+        h-full
+
+        flex
+        flex-col
+        justify-between
+
+        hover:scale-[1.02]
+        hover:-translate-y-1
+
         transition-all
-        duration-500
+        duration-300
       "
     >
-      {/* IMAGE */}
-      <div className="overflow-hidden">
+      <img
+  src={image}
 
-        <img
-          src={image}
-          alt={title}
-          className="
-            w-full
-            h-[260px]
-            object-cover
-            transition-transform
-            duration-700
-            group-hover:scale-110
-          "
-        />
+  alt={title}
 
-      </div>
+  className="
+    w-full
+    h-[220px]
 
-      {/* CONTENT */}
-      <div className="p-6">
+    object-cover
 
-        <h3
-          className="
-            text-2xl
-            font-bold
-            text-white
-          "
-        >
-          {title}
-        </h3>
+    rounded-2xl
 
-        <p
-          className="
-            mt-4
-            text-slate-400
-            leading-relaxed
-          "
-        >
-          {description}
-        </p>
+    mb-6
+  "
+/>
 
-        {/* TECH */}
-        <div
-          className="
-            flex
-            flex-wrap
-            gap-3
-            mt-6
-          "
-        >
-          {tech.map((item) => (
-            <span
-              key={item}
-              className="
-                px-3
-                py-1
-                rounded-full
-                text-sm
-                bg-cyan-400/10
-                border
-                border-cyan-400/20
-                text-cyan-300
-              "
-            >
-              {item}
-            </span>
-          ))}
-        </div>
 
-        {/* BUTTONS */}
-        <div
-          className="
-            flex
-            gap-4
-            mt-8
-          "
-        >
 
-          <a
-            href={live}
-            target="_blank"
+      {/* TITLE */}
+      <h3
+        className="
+          text-2xl
+          font-bold
+          mb-4
+        "
+      >
+        {title}
+      </h3>
+
+      {/* DESCRIPTION */}
+      <p
+        className="
+          text-slate-300
+          leading-relaxed
+          mb-6
+        "
+      >
+        {description}
+      </p>
+
+      {/* TECH STACK */}
+      <div className="flex flex-wrap gap-3 mb-8">
+
+        {tech.map((item) => (
+          <span
+            key={item}
             className="
-              flex
-              items-center
-              gap-2
-              px-5
-              py-3
-              rounded-xl
-              bg-cyan-400
-              text-black
-              font-semibold
-              hover:scale-105
-              transition-all
-            "
-          >
-            <ExternalLink size={18} />
+              px-3
+              py-1
+              rounded-full
 
-            Live Demo
-          </a>
+              bg-cyan-400/10
 
-          <a
-            href={github}
-            target="_blank"
-            className="
-              flex
-              items-center
-              gap-2
-              px-5
-              py-3
-              rounded-xl
               border
-              border-cyan-400/30
-              text-white
-              hover:bg-cyan-400/10
-              transition-all
+              border-cyan-400/20
+
+              text-cyan-300
+              text-sm
             "
           >
-            <Github size={18} />
-
-            Github
-          </a>
-
-        </div>
+            {item}
+          </span>
+        ))}
 
       </div>
 
-      {/* GLOW */}
+      {/* BUTTONS */}
       <div
         className="
-          absolute
-          inset-0
-          opacity-0
-          group-hover:opacity-100
-          transition-opacity
-          duration-500
-          bg-cyan-400/5
-          pointer-events-none
+          flex
+          flex-col
+          sm:flex-row
+          gap-4
         "
-      />
+      >
 
-    </motion.div>
+        <a
+          href={github}
+          target="_blank"
+          className="
+            px-5
+            py-3
+
+            rounded-xl
+
+            border
+            border-cyan-400/30
+
+            hover:bg-cyan-400/10
+
+            text-center
+
+            transition-all
+          "
+        >
+          GitHub
+        </a>
+
+        <a
+          href={live}
+          target="_blank"
+          className="
+            px-5
+            py-3
+
+            rounded-xl
+
+            bg-cyan-400
+            text-black
+            font-semibold
+
+            hover:scale-105
+
+            text-center
+
+            transition-all
+          "
+        >
+          Live Demo
+        </a>
+
+      </div>
+
+    </div>
   )
 }
 

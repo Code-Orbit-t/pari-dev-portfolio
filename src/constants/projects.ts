@@ -18,6 +18,8 @@ export const projects = [
     github: "#",
 
     live: "#",
+
+category: "frontend",
   },
 
   {
@@ -39,6 +41,8 @@ export const projects = [
     github: "#",
 
     live: "#",
+
+category: "fullstack",
   },
 
   {
@@ -59,6 +63,8 @@ export const projects = [
 
     github: "#",
 
-    live: "#",
+   live: "#",
+
+category: "frontend",
   },
 ]

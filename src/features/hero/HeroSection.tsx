@@ -14,10 +14,12 @@ const AboutSection = () => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="
-          max-w-6xl
-          mx-auto
-        "
+        className="max-w-7xl 
+        mx-auto
+        ml-24
+        md:ml-32
+        px-6
+        pr-6"
       >
         <SectionHeading
           subtitle="Introduction"

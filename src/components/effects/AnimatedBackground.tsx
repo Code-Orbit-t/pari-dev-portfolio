@@ -1,51 +1,85 @@
+import { motion } from "framer-motion"
+
 const AnimatedBackground = () => {
   return (
-    <div className="fixed inset-0 overflow-hidden z-0">
+    <div
+      className="
+        fixed
+        inset-0
 
-      {/* ORB 1 */}
-      <div
+        overflow-hidden
+
+        -z-10
+      "
+    >
+
+      {/* TOP GLOW */}
+      <motion.div
+        animate={{
+          x: [0, 100, 0],
+          y: [0, 50, 0],
+        }}
+
+        transition={{
+          duration: 10,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+
         className="
           absolute
-          top-[-100px]
-          left-[-100px]
+          top-[-10%]
+          left-[-10%]
+
           w-[500px]
           h-[500px]
-          bg-cyan-400/40
+
           rounded-full
-          blur-[100px]
-          animate-blob
+
+          bg-cyan-400/10
+
+          blur-3xl
         "
       />
 
-      {/* ORB 2 */}
-      <div
+      {/* BOTTOM GLOW */}
+      <motion.div
+        animate={{
+          x: [0, -100, 0],
+          y: [0, -50, 0],
+        }}
+
+        transition={{
+          duration: 12,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+
         className="
           absolute
-          bottom-[-100px]
-          right-[-100px]
+          bottom-[-10%]
+          right-[-10%]
+
           w-[500px]
           h-[500px]
-          bg-blue-500/40
+
           rounded-full
-          blur-[100px]
-          animate-blob2
+
+          bg-purple-500/10
+
+          blur-3xl
         "
       />
 
-      {/* CENTER LIGHT */}
+      {/* GRID */}
       <div
         className="
           absolute
-          top-1/2
-          left-1/2
-          -translate-x-1/2
-          -translate-y-1/2
-          w-[300px]
-          h-[300px]
-          bg-cyan-300/20
-          rounded-full
-          blur-[80px]
-          animate-pulse
+          inset-0
+
+          bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)]
+
+          bg-[size:60px_60px]
         "
       />
 

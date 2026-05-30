@@ -4,22 +4,26 @@ import SectionHeading from "@/components/shared/SectionHeading"
 
 import { skills } from "@/constants/skills"
 
-import { fadeUp } from "@/utils/animations"
+import {
+  fadeUp,
+  scaleIn,
+} from "@/utils/animations"
 
 const SkillsSection = () => {
   return (
     <section
-      id="skills"
-      className="
-        min-h-screen
-        px-4
-        sm:px-6
-        py-20
-        md:py-24
-      "
-    >
+  id="skills"
+  className="
+    min-h-screen
+    px-6
+    py-20
+    md:py-24
+    ml-0
+    md:ml-24
+  "
+>
       <motion.div
-        variants={fadeUp}
+        variants={scaleIn}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
@@ -33,19 +37,27 @@ const SkillsSection = () => {
           title="Skills & Technologies"
         />
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div
+  className="
+    grid
+    grid-cols-1
+    md:grid-cols-2
+    gap-6
+  "
+>
 
           {skills.map((skill) => (
             <div
-              key={skill.name}
+              key={skill.title}
               className="
-                glass-card
-                rounded-3xl
-                p-6
-                hover:scale-[1.02]
-                transition-all
-                duration-300
-              "
+  glass-card
+  rounded-3xl
+  p-6
+  hover:scale-[1.02]
+  hover:-translate-y-2
+  transition-all
+  duration-300
+"
             >
               {/* TOP */}
               <div className="flex justify-between mb-4">
@@ -56,7 +68,7 @@ const SkillsSection = () => {
                     font-semibold
                   "
                 >
-                  {skill.name}
+                  {skill.title}
                 </h3>
 
                 <span className="text-cyan-400">
